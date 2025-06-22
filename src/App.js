@@ -11,9 +11,7 @@ function App() {
       "https://geektrust.s3-ap-southeast-1.amazonaws.com/adminui-problem/members.json"
     )
       .then((res) => {
-        if (!res.ok) {
-          throw new Error("API error");
-        }
+        if (!res.ok) throw new Error("API error");
         return res.json();
       })
       .then((data) => setEmployees(data))
@@ -31,16 +29,17 @@ function App() {
   );
 
   const handlePrevious = () => {
-    if (currentPage > 1) setCurrentPage(currentPage - 1);
+    if (currentPage > 1) setCurrentPage((prev) => prev - 1);
   };
 
   const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    if (currentPage < totalPages) setCurrentPage((prev) => prev + 1);
   };
 
   return (
     <div className="app">
       <h1>Employee Directory</h1>
+
       <table>
         <thead>
           <tr>
@@ -70,4 +69,3 @@ function App() {
 }
 
 export default App;
-
