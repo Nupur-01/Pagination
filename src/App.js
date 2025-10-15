@@ -21,7 +21,7 @@ export default function PaginatedMembersTable() {
         setData(members);
       } catch (err) {
         console.error("Error fetching members:", err);
-        alert("failed to fetch data");
+        alert("Failed to fetch data");
         setError(true);
       } finally {
         setLoading(false);
